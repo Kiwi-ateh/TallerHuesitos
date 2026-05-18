@@ -1,20 +1,20 @@
 using UnityEngine;
+using TMPro;
 
 public class Switch : MonoBehaviour
 {
     public int entero;
-    // Start is called before the first frame update
+    public TMP_Text textoResultado;
+
     void Start()
     {
         entero = 0;
-        EstadosDelJuego(5);
-
+        EstadosDelJuego(entero);
     }
 
-    // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     public void EstadosDelJuego(int numero)
@@ -22,20 +22,20 @@ public class Switch : MonoBehaviour
         switch (numero)
         {
             case 0:
-                //describo la accion
+                Debug.Log("Opción 0: ¿Qué harás, viajero?");
+                textoResultado.text = "¿Qué harás, viajero?";
                 break;
             case 1:
-                //describo la accion
+                Debug.Log("Opción 1: Decidiste explorar el bosque.");
+                textoResultado.text = "Decidiste explorar el bosque.";
                 break;
             case 2:
-                //describo la accion
+                Debug.Log("Opción 2: Regresaste al pueblo.");
+                textoResultado.text = "Regresaste al pueblo.";
                 break;
-
             default:
+                Debug.Log("Opción no válida.");
                 break;
         }
     }
-
-
-
 }
