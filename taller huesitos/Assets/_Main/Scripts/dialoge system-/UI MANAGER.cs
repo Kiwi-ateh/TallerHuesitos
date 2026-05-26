@@ -1,46 +1,38 @@
-using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
-public class UIMANAGER : MonoBehaviour
+public class UIManager : MonoBehaviour
 {
+    [Header("Nodo de historia")]
 
     [SerializeField]
-    private GameObject _PanelDialogo;
+    private VisualNovelNodeSO _currentNode;
+
+    [Header("Panel de diálogo")]
     [SerializeField]
-    private TMP_Text _TextDialoge;
+    private GameObject _panelDialogo;
+
+    [SerializeField]
+    private TMP_Text _textDialogo;
 
     [Header("Botones")]
     [SerializeField]
-    private TMP_Text[] _TextButton;
+    private Button[] _buttons;
 
-
-    private void Awake()
-    {
-        
-    }
+    [Header("Textos de los botones")]
+    [SerializeField]
+    private TMP_Text[] _textButton;
 
     private void Start()
     {
-        _TextDialoge.text = "encuentras a tu amigo, que hacer??";
 
-        _TextButton[0].text = "VOLVER!!";
-        _TextButton[1].text = "Salir Corriendo";
-        _TextButton[2].text = "Salir con ella";
-    }
+        _textDialogo.text = _currentNode.sceneText;
 
-    private void Update()
-    {
-        
 
 
     }
-
-
 
 }
 
-
-
+  
